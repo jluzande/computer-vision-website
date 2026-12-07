@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSST106 Lab Portfolio</title>
+<meta name="description" content="Laboratory activities for CSST106 – Computer Vision and Perception, Laguna State Polytechnic University.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#14181f;--muted:#5b6472;--line:#e3e6eb;--accent:#3b5bdb;--accent-soft:#e8edff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--card:#161b24;--text:#e8ebf0;--muted:#9aa4b2;--line:#262d3a;--accent:#8ea2ff;--accent-soft:#1d2540}}
+:root[data-theme="dark"]{--bg:#0e1117;--card:#161b24;--text:#e8ebf0;--muted:#9aa4b2;--line:#262d3a;--accent:#8ea2ff;--accent-soft:#1d2540}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:14px}
+main{max-width:1040px;margin:auto;padding:0 20px 60px}
+.hero{padding:64px 0 32px}
+.hero small{color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0 14px;letter-spacing:-.03em}
+.hero p{color:var(--muted);max-width:620px;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.num{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:8px;padding:2px 10px}
+.card h2{margin:0;font-size:1.2rem;line-height:1.3;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.links{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14px;font-weight:600;border-radius:8px;padding:7px 14px;border:1px solid var(--line);color:var(--text)}
+.links a.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.links a:hover{opacity:.85}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:28px 20px}
+
+#ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:none;justify-content:center;align-items:flex-start;padding:20px 12px;overflow:auto}
+#ov.open{display:flex}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;width:100%;max-width:920px;overflow:hidden}
+.phead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.phead b{font-size:15px}
+.pb{font:inherit;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--bg);border-radius:8px;padding:6px 12px;cursor:pointer}
+.pb.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+#pbody{padding:6px 26px 30px}
+#pbody h1{font-size:1.9rem;letter-spacing:-.02em;margin:.4em 0 .2em}
+#pbody h2{font-size:1.3rem;margin:1.5em 0 .4em}
+#pbody h3{font-size:1.1rem}
+#pbody blockquote{margin:1em 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--card);color:var(--muted);border-radius:0 8px 8px 0}
+#pbody p,#pbody ul,#pbody ol{margin:.6em 0}
+#pbody code{background:var(--card);padding:1px 6px;border-radius:5px;font-size:.9em}
+#pbody details{margin:14px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0}
+#pbody summary{padding:8px 14px;font-size:14px;color:var(--muted);font-weight:600}
+#pbody pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:0 0 10px 10px;white-space:pre}
+#pbody .out{margin:6px 0 18px}
+#pbody .out pre{border-radius:10px;border:1px solid var(--line);background:var(--card);white-space:pre-wrap}
+#pbody .out img{max-width:100%;height:auto;display:block;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+#pbody .err{color:#d6336c}
+#pbody .note{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;color:var(--muted);font-size:15px;margin:14px 0}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="brand">CSST106 · Lab Portfolio</span><button class="theme" id="theme">Toggle theme</button></div></header>
+<main>
+  <section class="hero">
+    <small>Laguna State Polytechnic University · College of Computer Studies</small>
+    <h1>Computer Vision &amp; Perception</h1>
+    <p>My laboratory activities for CSST106, A.Y. 2026–2027, 1st Semester: from image basics to feature detection, PCA, object detection, and segmentation.</p>
+    <div class="filters" id="filters"></div>
+  </section>
+  <section class="grid" id="grid"></section>
+</main>
+<footer>Name: <strong>Your Name</strong> · Section: <strong>Your Section</strong> · CSST106 – Computer Vision and Perception</footer>
+
+<div id="ov" aria-hidden="true"><div class="panel" role="dialog" aria-modal="true" aria-label="Lab output">
+  <div class="phead"><b id="ptitle">Lab output</b><div class="pact" id="pact"></div></div>
+  <div id="pbody"></div>
+</div></div>
+<script>
+// Notebooks live in this repo
+const REPO = "jluzande/computer-vision-projects";
+const colab = f => `https://colab.research.google.com/github/${REPO}/blob/main/${f}`;
+
+const labs = [
+ {n:"01",nb:"lab1_image_manipulation.ipynb",wk:"Weeks 1–2",cat:"Fundamentals",title:"Image Manipulation",
+  desc:"How digital images are represented as pixel arrays, and basic operations with OpenCV.",
+  tags:["OpenCV","Grayscale","Cropping","Resizing","Rotation"],
+  pts:["Load and display an image, check its shape and BGR channel order","Convert to grayscale and read or change pixel values","Crop an ROI, resize, and rotate by 90°"]},
+ {n:"02",nb:"lab2_edge_detection.ipynb",wk:"Weeks 3–4",cat:"Fundamentals",title:"Edge Detection",
+  desc:"Sobel and Canny edge detectors, with Gaussian blur as preprocessing.",
+  tags:["Sobel","Canny","Gaussian blur"],
+  pts:["Apply Sobel (x and y gradients) and Canny to the same image","Display original, Sobel, and Canny side by side","Explain how the two edge maps differ"]},
+ {n:"03",nb:"lab3_histogram.ipynb",wk:"Weeks 4–5",cat:"Fundamentals",title:"Histogram Equalization & Contrast",
+  desc:"Improving image contrast with global and adaptive histogram equalization.",
+  tags:["equalizeHist","CLAHE","Contrast stretching"],
+  pts:["Compute and plot histograms before and after equalization","Compare global equalization with CLAHE","Discuss noise amplification and real-world uses"]},
+ {n:"04",nb:"lab_4.ipynb",wk:"Week 6",cat:"Features",title:"SURF Feature Detection",
+  desc:"Detecting and matching keypoints with SURF, and comparing against SIFT and ORB.",
+  tags:["SURF","SIFT","ORB","Keypoints"],
+  pts:["Detect keypoints and compute descriptors","Match features between two images with a ratio test","Explore the Hessian threshold and U-SURF","Note: SURF is non-free, so Colab builds fall back to SIFT/ORB"]},
+ {n:"05",nb:"lab_5.ipynb",wk:"Weeks 7–8",cat:"Features",title:"PCA & Eigenfaces",
+  desc:"Face recognition with Principal Component Analysis on the LFW dataset.",
+  tags:["PCA","Eigenfaces","SVM","scikit-learn"],
+  pts:["Compute 150 principal components from training faces","Visualize eigenfaces and train an SVM on the PCA features","Analyze explained variance, whitening, and misclassified faces"]},
+ {n:"06",nb:"lab_6.ipynb",wk:"Weeks 8–9",cat:"Deep learning",title:"Object Detection with YOLO11",
+  desc:"Real-time detection with a pre-trained YOLO11 model and training on a custom dataset.",
+  tags:["YOLO11","Ultralytics","Annotation","Training"],
+  pts:["Run inference with the pre-trained yolo11n model","Prepare a YOLO-format dataset and data.yaml","Train, validate, and test a custom model","Detection vs. image classification"]},
+ {n:"07",nb:"lab_7.ipynb",wk:"Week 13",cat:"Deep learning",title:"Segmentation Techniques",
+  desc:"Thresholding, region-based, edge-based, and semantic segmentation compared.",
+  tags:["Otsu","Watershed","Canny","DeepLab / U-Net"],
+  pts:["Global (Otsu) and adaptive thresholding","Region growing and watershed","Edge-based contours vs. region methods","Semantic segmentation with a pre-trained model"]}
+];
+
+const cats = ["All", ...new Set(labs.map(l => l.cat))];
+const grid = document.getElementById("grid"), filters = document.getElementById("filters");
+
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+
+function render(cat){
+  grid.replaceChildren();
+  labs.filter(l => cat === "All" || l.cat === cat).forEach(l => {
+    const c = el("article","card");
+    const m = el("div","meta"); m.append(el("span","num","Lab "+l.n), el("span","",l.wk));
+    const tags = el("div","tags"); l.tags.forEach(t => tags.append(el("span","tag",t)));
+    const d = el("details"); d.append(el("summary","","What I did"));
+    const ul = el("ul"); l.pts.forEach(p => ul.append(el("li","",p))); d.append(ul);
+    const links = el("div","links");
+    const a1 = el("a","p","Output link"); a1.href = "#"; a1.onclick = e => { e.preventDefault(); openOutput(l); }; links.append(a1);
+    const a2 = el("a","","Open in Colab"); a2.href = colab(l.nb); a2.target = "_blank"; a2.rel = "noopener"; links.append(a2);
+    c.append(m, el("h2","",l.title), el("p","",l.desc), tags, d, links);
+    grid.append(c);
+  });
+}
+cats.forEach((c,i) => {
+  const b = el("button","chip"+(i?"":" on"),c);
+  b.onclick = () => { document.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); b.classList.add("on"); render(c); };
+  filters.append(b);
+});
+render("All");
+
+
+// ---------- Output panel: shows a notebook's code and saved results on this page ----------
+const ov = document.getElementById("ov"), pbody = document.getElementById("pbody");
+const nbEsc = t => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const nbInline = t => nbEsc(t)
+  .replace(/`([^`]+)`/g,"<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+  .replace(/(^|[\s(])_([^_]+)_(?=[\s).,:;]|$)/g,"$1<em>$2</em>")
+  .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+const nbText = v => Array.isArray(v) ? v.join("") : (v || "");
+const nbPre = (t, cls) => { const p = document.createElement("pre"); if(cls) p.className = cls; p.textContent = t; return p; };
+
+function nbMd(src){
+  const out = []; let list = null, para = [];
+  const fP = () => { if(para.length){ out.push("<p>" + para.map(nbInline).join("<br>") + "</p>"); para = []; } };
+  const fL = () => { if(list){ out.push(`<${list.t}>${list.items.map(i => "<li>" + nbInline(i) + "</li>").join("")}</${list.t}>`); list = null; } };
+  for(const line of src.split("\n")){
+    let m;
+    if((m = line.match(/^(#{1,4})\s+(.*)/))){ fP(); fL(); const n = Math.min(m[1].length, 3); out.push(`<h${n}>${nbInline(m[2])}</h${n}>`); }
+    else if((m = line.match(/^>\s?(.*)/))){ fP(); fL(); out.push("<blockquote>" + nbInline(m[1]) + "</blockquote>"); }
+    else if((m = line.match(/^\s*(?:[-*]|(\d+)\.)\s+(.*)/))){ fP(); const t = m[1] ? "ol" : "ul"; if(!list || list.t !== t){ fL(); list = {t, items: []}; } list.items.push(m[2]); }
+    else if(!line.trim()){ fP(); fL(); }
+    else { fL(); para.push(line); }
+  }
+  fP(); fL(); return out.join("");
+}
+
+function renderNb(nb){
+  pbody.replaceChildren();
+  const cells = nb.cells || (nb.worksheets && nb.worksheets[0].cells) || [];
+  let any = false;
+  cells.forEach(c => {
+    const src = nbText(c.source), box = document.createElement("div");
+    if(c.cell_type === "markdown"){ box.innerHTML = nbMd(src); }
+    else if(c.cell_type === "code"){
+      if(src.trim()){ const d = document.createElement("details"); d.innerHTML = "<summary>Show code</summary>"; d.append(nbPre(src)); box.append(d); }
+      const o = document.createElement("div"); o.className = "out";
+      (c.outputs || []).forEach(out => {
+        any = true;
+        if(out.output_type === "stream"){ o.append(nbPre(nbText(out.text))); }
+        else if(out.output_type === "error"){ o.append(nbPre((out.traceback || []).join("\n").replace(/\x1b\[[0-9;]*m/g, ""), "err")); }
+        else if(out.data){
+          const png = out.data["image/png"], jpg = out.data["image/jpeg"];
+          if(png || jpg){ const i = document.createElement("img"); i.alt = "Output figure"; i.src = (png ? "data:image/png;base64," : "data:image/jpeg;base64,") + nbText(png || jpg).replace(/\s/g, ""); o.append(i); }
+          else if(out.data["text/plain"]){ o.append(nbPre(nbText(out.data["text/plain"]))); }
+        }
+      });
+      box.append(o);
+    }
+    pbody.append(box);
+  });
+  if(!any){ const n = el("div","note","This notebook has no saved output yet. Open it in Colab, run all cells, then File → Save a copy in GitHub. The results will then show here."); pbody.prepend(n); }
+}
+
+function closeOutput(){ ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; }
+function openOutput(l){
+  document.getElementById("ptitle").textContent = "Lab " + l.n + " · " + l.title;
+  const act = document.getElementById("pact"); act.replaceChildren();
+  const c = el("a","pb p","Open in Colab"); c.href = colab(l.nb); c.target = "_blank"; c.rel = "noopener";
+  const g = el("a","pb","View on GitHub"); g.href = `https://github.com/${REPO}/blob/main/${l.nb}`; g.target = "_blank"; g.rel = "noopener";
+  const x = el("button","pb","Close"); x.onclick = closeOutput;
+  act.append(c, g, x);
+  pbody.textContent = "Loading…";
+  ov.classList.add("open"); ov.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+  const load = u => fetch(u).then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  // notebook in the same folder as this page first, then the repo's raw file
+  load(l.nb).catch(() => load(`https://raw.githubusercontent.com/${REPO}/main/${l.nb}`))
+    .then(renderNb)
+    .catch(e => { pbody.textContent = "Could not load the notebook (" + e.message + "). Make sure the repo is public and the file name is correct."; });
+}
+ov.addEventListener("click", e => { if(e.target === ov) closeOutput(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeOutput(); });
+
+const root = document.documentElement;
+document.getElementById("theme").onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+};
+</script>
+</body>
+</html>
